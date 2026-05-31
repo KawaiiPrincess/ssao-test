@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dql3ru247aybs"]
+
+[ext_resource type="Shader" uid="uid://c487tnaxi7vkl" path="res://ssao_test.gdshader" id="1_a202f"]
+[ext_resource type="Script" uid="uid://bsr65xva45fdh" path="res://addons/Godot_HBAO/SSAO.gd" id="1_noarx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_noarx"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("1_noarx")
+Radius = 7.819999999999999
+Power_exponent = 8.0
+metadata/_custom_type_script = "uid://bsr65xva45fdh"
+
+[sub_resource type="Compositor" id="Compositor_i8mjj"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_noarx")])
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4xowi"]
+render_priority = 0
+shader = ExtResource("1_a202f")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_35xv0"]
+size = Vector2(8, 8)
+
+[sub_resource type="SphereMesh" id="SphereMesh_a0tk4"]
+
+[node name="Node3D" type="Node3D" unique_id=288803888]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1654199084]
+environment = SubResource("Environment_a0tk4")
+compositor = SubResource("Compositor_i8mjj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=505861862]
+material_override = SubResource("ShaderMaterial_4xowi")
+mesh = SubResource("PlaneMesh_35xv0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=637687784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3636496, 0)
+material_override = SubResource("ShaderMaterial_4xowi")
+mesh = SubResource("SphereMesh_a0tk4")

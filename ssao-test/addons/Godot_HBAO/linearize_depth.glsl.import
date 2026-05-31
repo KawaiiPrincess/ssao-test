@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://btxq4i0pj3vov"
+path="res://.godot/imported/linearize_depth.glsl-745602d8b5d07dc722e7d6974e5f920c.res"
+
+[deps]
+
+source_file="res://addons/Godot_HBAO/linearize_depth.glsl"
+dest_files=["res://.godot/imported/linearize_depth.glsl-745602d8b5d07dc722e7d6974e5f920c.res"]
+
+[params]
+
